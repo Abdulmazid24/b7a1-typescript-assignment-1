@@ -1,8 +1,8 @@
-# Why `any` is Type Safety Hole and Why `unknown` is the Safer Choice - Also, What is Type Narrowing?
+# Why `any` is ‍a Type Safety Hole and Why `unknown` is the Safer Choice - Also, What is Type Narrowing?
 
 ## Introduction
 
-When I first started learning TypeScript, I used `any` a lot because it just made all the errors it just made all the errors go away. But later I realized that using `any` basically dfeats the whole purpose of Type|Script. In this blog, I want to explain why `any` is risky, why `unknown` is better option, and how type narrowing works.
+When I first started learning TypeScript, I used `any` a lot because it just made all the errors go away. But later I realized that using `any` basically defeats the whole purpose of TypeScript. In this blog, I want to explain why `any` is risky, why `unknown` is a better option, and how type narrowing works.
 
 ## Why is `any` Dangerous?
 
@@ -16,11 +16,12 @@ anything = 42;
 anything = true;
 
 anything.toUpperCase(); // no error here, but it can crash at runtime
-anything.foo.bar.baz; //TypeScript will allow this too! ```
+anything.foo.bar.baz; //TypeScript will allow this too!
+```
 
 The problem is - suppose you stored a number in `anything` and then called `.toUpperCase()` on it. TypeScript won't complain, but your code will crash when it runs. So basically, using `any` is the same as writing plain JavaScript. There is no type safety left.
 
-## Whyt is `unknown` Safer?
+## Why is `unknown` Safer?
 
 `unknown` also accepts all types of values, just like `any`. But the big difference is — you cannot do anything with an `unknown` variable without checking its type first. TypeScript forces you to be safe.
 
